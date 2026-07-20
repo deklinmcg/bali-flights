@@ -6,144 +6,365 @@
 <title>London to Bali — Flight Options</title>
 <style>
   :root {
-    --bg: #0d0f14; --panel: #161920; --border: #252930;
-    --text: #e5e7eb; --muted: #9ca3af; --accent: #3b82f6;
-    --green: #34d399; --amber: #fbbf24; --red: #f87171;
+    --bg:#0d0f14; --panel:#161920; --border:#252930; --text:#e5e7eb; --muted:#9ca3af;
+    --accent:#3b82f6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; padding: 32px 16px 80px; }
-  .wrap { max-width: 880px; margin: 0 auto; }
-  h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
-  .sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
-  .callout { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 18px; margin-bottom: 28px; font-size: 15px; }
-  .callout strong { color: #fff; }
-  h2 { font-size: 17px; font-weight: 650; margin: 34px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 14px; }
-  th { text-align: left; padding: 10px 12px; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
-  td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  tr:last-child td { border-bottom: none; }
-  .price { color: var(--green); font-weight: 700; font-size: 15px; white-space: nowrap; }
-  .best td { background: rgba(52, 211, 153, .07); }
-  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
-  .badge.best { background: rgba(52,211,153,.15); color: var(--green); }
-  .badge.simple { background: rgba(59,130,246,.15); color: var(--accent); }
-  .route { font-weight: 600; }
-  .notes { color: var(--muted); font-size: 13px; margin-top: 3px; }
-  .date { white-space: nowrap; color: var(--text); font-weight: 600; }
-  ul { margin: 10px 0 0 18px; font-size: 15px; }
-  li { margin-bottom: 10px; }
-  .pick { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-top: 14px; }
-  .pick h3 { font-size: 15px; margin-bottom: 8px; color: var(--green); }
-  .pick + .pick h3 { color: var(--accent); }
-  .foot { color: var(--muted); font-size: 12px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 14px; }
-  .tag { color: var(--amber); font-weight: 600; }
-  @media (max-width: 640px) {
-    table, thead, tbody, tr { display: block; }
-    thead { display: none; }
-    td { display: block; border-bottom: none; padding: 4px 14px; }
-    tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
-  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.55; padding:32px 16px 80px; }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:26px; font-weight:700; margin-bottom:4px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .callout { background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:16px 18px; margin-bottom:24px; font-size:15px; }
+  .callout strong { color:#fff; }
+  .tabs { display:flex; gap:8px; margin-bottom:26px; flex-wrap:wrap; }
+  .tab { background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:9px 18px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; }
+  .tab.active { background:rgba(59,130,246,.15); border-color:var(--accent); color:#fff; }
+  .pane { display:none; } .pane.active { display:block; }
+  h2 { font-size:17px; font-weight:650; margin:30px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:16px; }
+  .cardhead { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+  .price { color:var(--green); font-weight:700; font-size:22px; }
+  .depdate { margin-left:auto; color:var(--muted); font-size:13px; font-weight:600; }
+  .badge { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .badge.best { background:rgba(52,211,153,.15); color:var(--green); }
+  .badge.simple { background:rgba(59,130,246,.15); color:var(--accent); }
+  .badge.warn { background:rgba(251,191,36,.15); color:var(--amber); }
+  .cardtitle { font-size:15px; font-weight:600; margin-bottom:14px; }
+  .timeline { border-left:2px solid var(--border); margin-left:6px; padding-left:16px; }
+  .seg { margin-bottom:2px; }
+  .segrow { display:flex; gap:10px; align-items:baseline; padding:3px 0; flex-wrap:wrap; }
+  .lbl { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; width:62px; flex-shrink:0; }
+  .lbl.dep { color:var(--accent); } .lbl.arr { color:var(--green); }
+  .city { font-weight:600; min-width:230px; }
+  .code { color:var(--muted); font-weight:500; font-size:12px; }
+  .time { font-variant-numeric:tabular-nums; font-weight:600; }
+  .carrier { color:var(--muted); font-size:12px; margin-left:auto; }
+  .stop { font-size:13px; padding:7px 12px; margin:8px 0; border-radius:6px; }
+  .stop.layover { background:rgba(59,130,246,.08); color:#bfdbfe; }
+  .stop.split { background:rgba(251,191,36,.10); color:#fde68a; }
+  .cardnote { color:var(--muted); font-size:13px; margin-top:12px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; font-size:13.5px; }
+  th { text-align:left; padding:10px 12px; color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--border); }
+  td { padding:12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  td.date { white-space:nowrap; font-weight:600; }
+  td.verdict { color:var(--green); }
+  ul { margin:10px 0 0 18px; font-size:15px; }
+  li { margin-bottom:10px; }
+  .tag { color:var(--amber); font-weight:600; }
+  .foot { color:var(--muted); font-size:12px; margin-top:40px; border-top:1px solid var(--border); padding-top:14px; }
+  @media (max-width:640px) { .city { min-width:0; } .carrier { margin-left:72px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>London to Bali &mdash; Flight Options</h1>
-  <div class="sub">2 passengers, one-way &middot; All prices are the TOTAL for both people &middot; No connections via Doha, Dubai, Abu Dhabi or any Gulf hub &middot; Prices checked 20 July 2026 via Google Flights</div>
+  <div class="sub">2 passengers, one-way &middot; All prices are the TOTAL for both people &middot; All times are local &middot; Prices checked 20 July 2026 via Google Flights</div>
 
   <div class="callout">
-    <strong>The headline:</strong> the first week of August is roughly <strong>&pound;500 cheaper</strong> than late July, and split tickets (two separate bookings) beat every single-ticket fare. The &pound;1,100 Qatar Airways voucher is unusable regardless of price &mdash; every Qatar routing connects in Doha.
+    <strong>The headline:</strong> the first week of August is roughly <strong>&pound;500 cheaper</strong> than late July, and avoiding the Middle East costs nothing &mdash; the non-Gulf routings are cheaper on almost every date. Qatar Airways is &pound;2,189&ndash;&pound;2,635 for two, the most expensive airline in the whole search.
   </div>
 
-  <h2>Cheapest options, ranked</h2>
-  <table>
-    <thead><tr><th>Total (2 pax)</th><th>Depart</th><th>Routing</th></tr></thead>
-    <tbody>
-      <tr class="best">
-        <td class="price">&pound;1,007<span class="badge best">Best value</span></td>
-        <td class="date">Wed 5 Aug</td>
-        <td><span class="route">Hainan Airlines: London &rarr; Haikou (24h stopover) &rarr; Kuala Lumpur, then Batik Air direct KL &rarr; Bali</span>
-          <div class="notes">Split ticket. Dep 5 Aug 22:00, arrive Bali 8 Aug 21:00. A night in Haikou (Hainan island, China) plus a day and night in KL. Leg 1 &pound;788 + leg 2 &pound;219.</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,060</td>
-        <td class="date">Wed 5 Aug</td>
-        <td><span class="route">Hainan Airlines: London &rarr; Haikou (31h) &rarr; Singapore, then Scoot direct SIN &rarr; Bali</span>
-          <div class="notes">Split ticket. Arrive Bali 10 Aug 00:05 &mdash; nearly two full days in Singapore. Leg 1 &pound;800 + leg 2 &pound;260.</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,064</td>
-        <td class="date">Thu 6 Aug</td>
-        <td><span class="route">China Eastern via Shanghai &rarr; Bangkok (2 days there), then Scoot BKK &rarr; Bali</span>
-          <div class="notes">Split ticket. Dep 6 Aug 21:20, arrive Bali 11 Aug 00:05. Leg 1 &pound;811 + leg 2 &pound;253 (1 stop).</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,068</td>
-        <td class="date">Fri 7 Aug</td>
-        <td><span class="route">China Eastern: London &rarr; Shanghai (20h &mdash; a day in the city) &rarr; Singapore, same-evening Scoot direct to Bali</span>
-          <div class="notes">Split ticket, tightest itinerary of the cheap ones. Dep 7 Aug 21:20, arrive Bali 10 Aug 00:05. Only 4h between landing in Singapore and the Bali flight. Leg 1 &pound;808 + leg 2 &pound;260.</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,136</td>
-        <td class="date">Fri 7 Aug</td>
-        <td><span class="route">China Southern via Guangzhou &rarr; Kuala Lumpur (overnight), then Batik Air direct to Bali</span>
-          <div class="notes">Split ticket. Dep 7 Aug 22:10, arrive Bali 9 Aug 19:40. Leg 1 &pound;903 + leg 2 &pound;233.</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,385<span class="badge simple">Simplest</span></td>
-        <td class="date">Thu 6 Aug</td>
-        <td><span class="route">China Eastern, one single ticket: London Gatwick &rarr; Shanghai &rarr; Beijing (19h) &rarr; Bali</span>
-          <div class="notes">One booking, one PNR, bags checked all the way through. Dep 6 Aug 21:55, arrive Bali 8 Aug 23:30. The 19h Beijing stop is the leave-the-airport kind.</div></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2>Late July (29th&ndash;30th) &mdash; much dearer</h2>
-  <table>
-    <thead><tr><th>Total (2 pax)</th><th>Depart</th><th>Routing</th></tr></thead>
-    <tbody>
-      <tr>
-        <td class="price">&pound;1,535</td>
-        <td class="date">Thu 30 Jul</td>
-        <td><span class="route">Split: Air India via Delhi to Singapore, then KLM direct SIN &rarr; Bali</span>
-          <div class="notes">Dep 30 Jul 21:05, arrive Bali 1 Aug 19:35. About 19h in Singapore.</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,538</td>
-        <td class="date">Wed 29 Jul</td>
-        <td><span class="route">China Southern, single ticket: Gatwick &rarr; Guangzhou (6.5h) &rarr; Bali</span>
-          <div class="notes">Dep 29 Jul 17:10, arrive Bali 30 Jul 23:40. One booking.</div></td>
-      </tr>
-      <tr>
-        <td class="price">&pound;1,595</td>
-        <td class="date">Wed 29 Jul</td>
-        <td><span class="route">China Southern, single ticket ex-Heathrow: LHR &rarr; Guangzhou (1.5h) &rarr; Bali</span>
-          <div class="notes">Fastest late-July option: 18.5h door to door, arrive 30 Jul 23:40.</div></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2>The hacks, and the catches</h2>
-  <ul>
-    <li><span class="tag">The split-ticket hack works</span> &mdash; worth &pound;300&ndash;&pound;500 in early August. The pattern: a cheap Chinese carrier to Singapore / KL / Bangkok, then a &pound;110&ndash;&pound;165-per-person budget hop (Batik Air, Scoot, or KLM&rsquo;s fifth-freedom SIN&ndash;DPS leg) to Bali.</li>
-    <li><span class="tag">Separate tickets have no protection.</span> If leg 1 is delayed and you miss leg 2, nobody rebooks you for free. That is why every pairing above has an overnight (or a full day) between the two bookings &mdash; treat the stopover as part of the holiday, never book a 4-hour self-transfer on split tickets.</li>
-    <li><span class="tag">China stopovers are fine.</span> Irish passports get 30 days visa-free in China; UK passports get the 240-hour visa-free transit at Guangzhou, Shanghai, Beijing and Haikou. Either way you can leave the airport and see the city, which suits the long-layover plan.</li>
-    <li><span class="tag">Book the long leg first,</span> then the Bali hop. Prices are live Google Flights quotes from 20 July and will move.</li>
-    <li><span class="tag">Qatar voucher:</span> park it for a different trip &mdash; Doha connections are ruled out for this one.</li>
-  </ul>
-
-  <h2>Recommendations</h2>
-  <div class="pick">
-    <h3>Cheap + adventure: &pound;1,007 &mdash; 5 Aug via Haikou and KL</h3>
-    Hainan Airlines to KL with a night on Hainan island, a day in Kuala Lumpur, then a direct Batik Air hop to Bali. Cheapest of everything found, and the stopovers are genuinely nice ones.
+  <div class="tabs">
+    <div class="tab active" data-pane="avoid">Avoiding the Middle East</div>
+    <div class="tab" data-pane="me">Via the Middle East</div>
+    <div class="tab" data-pane="cmp">Head to head</div>
   </div>
-  <div class="pick">
-    <h3>Cheap + simple: &pound;1,385 &mdash; 6 Aug China Eastern through-ticket</h3>
-    One booking, bags checked through to Bali, full airline protection on the connections, and a 19-hour Beijing stop that is exactly the leave-the-airport-and-explore kind of layover.
+
+  <div class="pane active" id="avoid">
+    <h2>Priority: a day or two in Shanghai or Beijing</h2>
+    <div class="callout">The best deliberate China stopovers found. Two things also worth knowing: the <strong>&pound;1,068 option below already gives you 20 hours in Shanghai</strong> (an evening and a morning) at the lowest price of any Shanghai routing, and the <strong>&pound;1,385 single ticket gives you 19 hours in Beijing</strong> with none of the split-ticket admin. Late July versions of these stopovers exist but cost &pound;1,758+ (Shanghai) / &pound;1,932+ (Beijing).</div>
+    <div class="card">
+    <div class="cardhead"><span class="price">£1,291</span><span class="badge best">2 days in Shanghai</span><span class="depdate">Departs Wed 5 Aug</span></div>
+    <div class="cardtitle">Hainan Airlines to Shanghai (2 full days), then Batik Air via KL to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Wed 5 Aug, 22:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Haikou (Hainan, China) <span class="code">HAK</span></span><span class="time">Thu 6 Aug, 16:30</span><span class="carrier">Hainan Airlines</span></div>
+      </div><div class="stop layover">3h connection in Haikou (same ticket)</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Haikou (Hainan, China) <span class="code">HAK</span></span><span class="time">Thu 6 Aug, 19:50</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Shanghai Hongqiao <span class="code">SHA</span></span><span class="time">Thu 6 Aug, 23:05</span><span class="carrier">Hainan Airlines</span></div>
+      </div><div class="stop split">Two full days in Shanghai (51h). Separate ticket from here — and you switch airports to Pudong.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Sun 9 Aug, 02:20</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sun 9 Aug, 08:00</span><span class="carrier">Batik Air</span></div>
+      </div><div class="stop layover">8.5h in Kuala Lumpur</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sun 9 Aug, 16:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sun 9 Aug, 19:40</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→Shanghai (£897) and Shanghai→Bali (£394). You land at Hongqiao (SHA) but fly out from Pudong (PVG) — allow for the cross-town transfer. The onward flight leaves at 02:20, so you head to the airport late on the evening of the 8th.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,359</span><span class="badge simple">A day in Beijing</span><span class="depdate">Departs Wed 5 Aug</span></div>
+    <div class="cardtitle">China Eastern to Beijing (a full day), then Vietjet via Hanoi to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Gatwick <span class="code">LGW</span></span><span class="time">Wed 5 Aug, 22:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Thu 6 Aug, 16:30</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop layover">5h connection in Shanghai (same ticket)</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Thu 6 Aug, 21:35</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Beijing Capital <span class="code">PEK</span></span><span class="time">Thu 6 Aug, 23:50</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop split">A full day in Beijing (25h). Separate ticket from here — and you switch airports to Daxing.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Beijing Daxing <span class="code">PKX</span></span><span class="time">Sat 8 Aug, 01:20</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Hanoi <span class="code">HAN</span></span><span class="time">Sat 8 Aug, 03:55</span><span class="carrier">Vietjet</span></div>
+      </div><div class="stop layover">6.5h in Hanoi</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Hanoi <span class="code">HAN</span></span><span class="time">Sat 8 Aug, 10:25</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sat 8 Aug, 16:25</span><span class="carrier">Vietjet</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→Beijing (£833) and Beijing→Bali (£526). You arrive at Beijing Capital (PEK) and depart from Daxing (PKX) — they are on opposite sides of the city, so plan the transfer. The Vietjet leaves at 01:20, so it is really the late night of the 7th.</div>
+  </div>
+    <h2>First week of August &mdash; cheapest first</h2>
+    <div class="card">
+    <div class="cardhead"><span class="price">£1,007</span><span class="badge best">Best value</span><span class="depdate">Departs Wed 5 Aug</span></div>
+    <div class="cardtitle">Hainan Airlines via Haikou + Kuala Lumpur, Batik Air to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Wed 5 Aug, 22:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Haikou (Hainan, China) <span class="code">HAK</span></span><span class="time">Thu 6 Aug, 16:30</span><span class="carrier">Hainan Airlines</span></div>
+      </div><div class="stop layover">24h stopover in Haikou — a night and a day on Hainan island</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Haikou (Hainan, China) <span class="code">HAK</span></span><span class="time">Fri 7 Aug, 16:20</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Fri 7 Aug, 19:55</span><span class="carrier">Hainan Airlines</span></div>
+      </div><div class="stop split">Overnight + day in Kuala Lumpur (22h). Separate ticket from here — collect bags, re-check in.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sat 8 Aug, 17:50</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sat 8 Aug, 21:00</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→KL (£788) and KL→Bali (£219) booked separately.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,060</span><span class="depdate">Departs Wed 5 Aug</span></div>
+    <div class="cardtitle">Hainan Airlines via Haikou + Singapore, Scoot direct to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Wed 5 Aug, 22:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Haikou (Hainan, China) <span class="code">HAK</span></span><span class="time">Thu 6 Aug, 16:30</span><span class="carrier">Hainan Airlines</span></div>
+      </div><div class="stop layover">31h stopover in Haikou</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Haikou (Hainan, China) <span class="code">HAK</span></span><span class="time">Fri 7 Aug, 23:50</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Sat 8 Aug, 03:10</span><span class="carrier">Hainan Airlines</span></div>
+      </div><div class="stop split">Nearly two days in Singapore (42h). Separate ticket from here.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Sun 9 Aug, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Mon 10 Aug, 00:05</span><span class="carrier">Scoot</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→Singapore (£800) and Singapore→Bali (£260).</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,064</span><span class="depdate">Departs Thu 6 Aug</span></div>
+    <div class="cardtitle">China Eastern via Shanghai + Bangkok, Scoot to Bali (via Singapore)</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Thu 6 Aug, 21:20</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Fri 7 Aug, 15:40</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop layover">5.5h connection in Shanghai (same ticket)</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Fri 7 Aug, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bangkok <span class="code">BKK</span></span><span class="time">Sat 8 Aug, 00:40</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop split">Two days in Bangkok (44h). Separate ticket from here.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Bangkok <span class="code">BKK</span></span><span class="time">Sun 9 Aug, 20:35</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Mon 10 Aug, 00:15</span><span class="carrier">Scoot</span></div>
+      </div><div class="stop layover">21h in Singapore</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Mon 10 Aug, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Tue 11 Aug, 00:05</span><span class="carrier">Scoot</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→Bangkok (£811) and Bangkok→Bali (£253). The Bali leg adds a night in Singapore too.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,068</span><span class="badge simple">Fastest of the cheap</span><span class="depdate">Departs Fri 7 Aug</span></div>
+    <div class="cardtitle">China Eastern via Shanghai + Singapore, same-evening Scoot direct to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Fri 7 Aug, 21:20</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Sat 8 Aug, 15:40</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop layover">20h stopover in Shanghai — an evening and morning in the city</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Sun 9 Aug, 11:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Sun 9 Aug, 17:00</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop split">4h in Singapore. Separate ticket from here — tight but Changi is quick.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Sun 9 Aug, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Mon 10 Aug, 00:05</span><span class="carrier">Scoot</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→Singapore (£808) and Singapore→Bali (£260). Only 4h in Singapore between the two bookings — the riskiest self-transfer here.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,136</span><span class="depdate">Departs Fri 7 Aug</span></div>
+    <div class="cardtitle">China Southern via Guangzhou + Kuala Lumpur, Batik Air to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Fri 7 Aug, 22:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Guangzhou <span class="code">CAN</span></span><span class="time">Sat 8 Aug, 16:55</span><span class="carrier">China Southern</span></div>
+      </div><div class="stop layover">3h connection in Guangzhou (same ticket)</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Guangzhou <span class="code">CAN</span></span><span class="time">Sat 8 Aug, 20:05</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sun 9 Aug, 00:15</span><span class="carrier">China Southern</span></div>
+      </div><div class="stop split">Overnight in Kuala Lumpur (16h). Separate ticket from here.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sun 9 Aug, 16:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sun 9 Aug, 19:40</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→KL (£903) and KL→Bali (£233).</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,385</span><span class="badge simple">Simplest booking</span><span class="depdate">Departs Thu 6 Aug</span></div>
+    <div class="cardtitle">China Eastern — one single ticket via Shanghai + Beijing</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Gatwick <span class="code">LGW</span></span><span class="time">Thu 6 Aug, 21:55</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Fri 7 Aug, 16:30</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop layover">1.5h connection in Shanghai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Shanghai Pudong <span class="code">PVG</span></span><span class="time">Fri 7 Aug, 18:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Beijing Daxing <span class="code">PKX</span></span><span class="time">Fri 7 Aug, 20:15</span><span class="carrier">China Eastern</span></div>
+      </div><div class="stop layover">19h stopover in Beijing — the leave-the-airport-and-explore kind</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Beijing Daxing <span class="code">PKX</span></span><span class="time">Sat 8 Aug, 15:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sat 8 Aug, 23:30</span><span class="carrier">China Eastern</span></div>
+      </div></div>
+    <div class="cardnote">One booking, one PNR, bags checked through to Bali, airline protection on every connection.</div>
+  </div>
+    <h2>Late July (29th&ndash;30th) &mdash; much dearer</h2>
+    <div class="card">
+    <div class="cardhead"><span class="price">£1,535</span><span class="depdate">Departs Thu 30 Jul</span></div>
+    <div class="cardtitle">Split: Air India via Delhi to Singapore, KLM direct to Bali</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Thu 30 Jul, 21:05</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Delhi <span class="code">DEL</span></span><span class="time">Fri 31 Jul, 12:05</span><span class="carrier">Air India</span></div>
+      </div><div class="stop layover">1h connection in Delhi (same ticket)</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Delhi <span class="code">DEL</span></span><span class="time">Fri 31 Jul, 13:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Fri 31 Jul, 21:45</span><span class="carrier">Air India</span></div>
+      </div><div class="stop split">19h in Singapore. Separate ticket from here.</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Singapore <span class="code">SIN</span></span><span class="time">Sat 1 Aug, 17:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sat 1 Aug, 19:35</span><span class="carrier">KLM</span></div>
+      </div></div>
+    <div class="cardnote">Split ticket: London→Singapore (£1,268) and Singapore→Bali (£267).</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,538</span><span class="depdate">Departs Wed 29 Jul</span></div>
+    <div class="cardtitle">China Southern — single ticket via Guangzhou (ex-Gatwick)</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Gatwick <span class="code">LGW</span></span><span class="time">Wed 29 Jul, 17:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Guangzhou <span class="code">CAN</span></span><span class="time">Thu 30 Jul, 12:00</span><span class="carrier">China Southern</span></div>
+      </div><div class="stop layover">6.5h connection in Guangzhou</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Guangzhou <span class="code">CAN</span></span><span class="time">Thu 30 Jul, 18:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Thu 30 Jul, 23:40</span><span class="carrier">China Southern</span></div>
+      </div></div>
+    <div class="cardnote">One booking, bags checked through.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,595</span><span class="badge simple">Fastest late-July</span><span class="depdate">Departs Wed 29 Jul</span></div>
+    <div class="cardtitle">China Southern — single ticket via Guangzhou (ex-Heathrow), 18.5h door to door</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Wed 29 Jul, 22:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Guangzhou <span class="code">CAN</span></span><span class="time">Thu 30 Jul, 17:00</span><span class="carrier">China Southern</span></div>
+      </div><div class="stop layover">1.5h connection in Guangzhou</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Guangzhou <span class="code">CAN</span></span><span class="time">Thu 30 Jul, 18:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Thu 30 Jul, 23:40</span><span class="carrier">China Southern</span></div>
+      </div></div>
+    <div class="cardnote">One booking, bags checked through.</div>
+  </div>
+    <h2>The hacks, and the catches</h2>
+    <ul>
+      <li><span class="tag">The split-ticket hack works</span> &mdash; worth &pound;300&ndash;&pound;500 in early August. The pattern: a cheap Chinese carrier to Singapore / KL / Bangkok, then a &pound;110&ndash;&pound;165-per-person budget hop (Batik Air, Scoot, or KLM&rsquo;s SIN&ndash;Bali leg).</li>
+      <li><span class="tag">Separate tickets have no protection.</span> If leg 1 is delayed and you miss leg 2, nobody rebooks you for free. That is why nearly every pairing above has an overnight or a full day between the two bookings &mdash; treat the stopover as part of the holiday.</li>
+      <li><span class="tag">China stopovers are fine.</span> Irish passports get 30 days visa-free in China; UK passports get 240-hour visa-free transit at Guangzhou, Shanghai, Beijing and Haikou. Either way you can leave the airport and see the city.</li>
+      <li><span class="tag">Book the long leg first,</span> then the Bali hop. Prices will move.</li>
+    </ul>
+  </div>
+
+  <div class="pane" id="me">
+    <h2>Via Dubai / Doha &mdash; for comparison only</h2>
+    <div class="callout">These all connect in the Gulf, which is ruled out for this trip &mdash; they are here purely to show what avoiding it costs (answer: nothing). Emirates via Dubai is the only competitively priced Gulf option; Qatar Airways is far dearer on every date.</div>
+    <div class="card">
+    <div class="cardhead"><span class="price">£1,420</span><span class="badge best">Cheapest via ME</span><span class="depdate">Departs Wed 5 Aug</span></div>
+    <div class="cardtitle">Emirates via Dubai + Kuala Lumpur, Batik Air to Bali — single ticket</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Stansted <span class="code">STN</span></span><span class="time">Wed 5 Aug, 21:05</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 6 Aug, 07:05</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">14h layover in Dubai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 6 Aug, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Fri 7 Aug, 08:35</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">8h layover in Kuala Lumpur</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Fri 7 Aug, 16:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Fri 7 Aug, 19:40</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">Cheapest Middle East routing found, but slow: 14h overnight in Dubai plus a morning in KL.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,420</span><span class="depdate">Departs Thu 6 Aug</span></div>
+    <div class="cardtitle">Emirates via Dubai + Kuala Lumpur — same routing, next day</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Stansted <span class="code">STN</span></span><span class="time">Thu 6 Aug, 21:05</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Fri 7 Aug, 07:05</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">14h layover in Dubai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Fri 7 Aug, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sat 8 Aug, 08:35</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">5.5h layover in Kuala Lumpur</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sat 8 Aug, 14:00</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sat 8 Aug, 17:00</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">Identical pattern to the 5 Aug option: 14h in Dubai, then via KL.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,442</span><span class="depdate">Departs Fri 7 Aug</span></div>
+    <div class="cardtitle">Emirates via Dubai + Kuala Lumpur — quicker version (23h total)</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Gatwick <span class="code">LGW</span></span><span class="time">Fri 7 Aug, 14:35</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Sat 8 Aug, 00:45</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">2.5h connection in Dubai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Sat 8 Aug, 03:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sat 8 Aug, 14:25</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">3.5h connection in Kuala Lumpur</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Sat 8 Aug, 17:50</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Sat 8 Aug, 21:00</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">Short connections all the way; no time to leave any airport.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,575</span><span class="badge simple">Fastest via ME</span><span class="depdate">Departs Wed 5 Aug</span></div>
+    <div class="cardtitle">Emirates via Dubai — one stop, 19h door to door</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Gatwick <span class="code">LGW</span></span><span class="time">Wed 5 Aug, 14:35</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 6 Aug, 00:45</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">2.5h connection in Dubai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 6 Aug, 03:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Thu 6 Aug, 16:35</span><span class="carrier">Emirates</span></div>
+      </div></div>
+    <div class="cardnote">The classic fast routing. Also available 6 Aug at the same price.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,510</span><span class="depdate">Departs Wed 29 Jul</span></div>
+    <div class="cardtitle">Emirates via Dubai + Kuala Lumpur — cheapest late-July via ME</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Stansted <span class="code">STN</span></span><span class="time">Wed 29 Jul, 21:05</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 30 Jul, 07:55</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">13h layover in Dubai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 30 Jul, 21:15</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Fri 31 Jul, 08:35</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">8h layover in Kuala Lumpur</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Kuala Lumpur <span class="code">KUL</span></span><span class="time">Fri 31 Jul, 16:30</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Fri 31 Jul, 19:40</span><span class="carrier">Batik Air</span></div>
+      </div></div>
+    <div class="cardnote">13h overnight in Dubai, morning-to-afternoon in KL.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£1,757</span><span class="depdate">Departs Wed 29 Jul</span></div>
+    <div class="cardtitle">Emirates via Dubai — fastest late-July via ME (19h)</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Stansted <span class="code">STN</span></span><span class="time">Wed 29 Jul, 14:35</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 30 Jul, 01:20</span><span class="carrier">Emirates</span></div>
+      </div><div class="stop layover">2h connection in Dubai</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Dubai <span class="code">DXB</span></span><span class="time">Thu 30 Jul, 03:10</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Thu 30 Jul, 16:35</span><span class="carrier">Emirates</span></div>
+      </div></div>
+    <div class="cardnote">One stop, short connection.</div>
+  </div><div class="card">
+    <div class="cardhead"><span class="price">£2,189</span><span class="badge warn">The voucher airline</span><span class="depdate">Departs Wed 29 or Thu 30 Jul</span></div>
+    <div class="cardtitle">Qatar Airways via Doha — one stop, 17.8h</div>
+    <div class="timeline"><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">London Heathrow <span class="code">LHR</span></span><span class="time">Wed 29 Jul, 21:55</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Doha <span class="code">DOH</span></span><span class="time">Thu 30 Jul, 06:40</span><span class="carrier">Qatar Airways</span></div>
+      </div><div class="stop layover">1.2h connection in Doha</div><div class="seg">
+        <div class="segrow"><span class="lbl dep">Take off</span><span class="city">Doha <span class="code">DOH</span></span><span class="time">Thu 30 Jul, 07:50</span></div>
+        <div class="segrow"><span class="lbl arr">Land</span><span class="city">Bali (Denpasar) <span class="code">DPS</span></span><span class="time">Thu 30 Jul, 22:40</span><span class="carrier">Qatar Airways</span></div>
+      </div></div>
+    <div class="cardnote">Cheapest Qatar fare found on any of your dates. Rises to £2,613–£2,635 for the August week. Even with the full £1,100 voucher applied this nets to £1,089 (July) or £1,513+ (August) — and it connects in Doha, which is ruled out anyway.</div>
+  </div>
+  </div>
+
+  <div class="pane" id="cmp">
+    <h2>Head to head, date by date</h2>
+    <table>
+      <thead><tr><th>Depart</th><th>Best avoiding the ME</th><th>Best via the ME (Emirates)</th><th>Qatar Airways</th><th>Verdict</th></tr></thead>
+      <tbody><tr><td class="date">Wed 29 Jul</td><td>£1,538 China Southern via Guangzhou (18.5–23.5h)</td><td>£1,510 Emirates via Dubai + KL (40h) or £1,757 fast (19h)</td><td>£2,189 (£1,089 after voucher)</td><td class="verdict">Effectively a tie on price — Emirates is £28 cheaper but takes 40 hours; the fast Emirates costs £219 more.</td></tr><tr><td class="date">Thu 30 Jul</td><td>£1,535 split via Delhi + Singapore</td><td>£1,632 Emirates via Dubai (47h) or £1,939 fast</td><td>£2,189 (£1,089 after voucher)</td><td class="verdict">Avoiding the ME wins by £97–£404.</td></tr><tr><td class="date">Wed 5 Aug</td><td>£1,007 split via Haikou + KL</td><td>£1,420 Emirates via Dubai + KL (40h) or £1,575 fast</td><td>£2,613 (£1,513 after voucher)</td><td class="verdict">Avoiding the ME wins by £413–£568.</td></tr><tr><td class="date">Thu 6 Aug</td><td>£1,064 split via Shanghai + Bangkok</td><td>£1,420 Emirates via Dubai + KL or £1,575 fast</td><td>£2,613 (£1,513 after voucher)</td><td class="verdict">Avoiding the ME wins by £356–£511.</td></tr><tr><td class="date">Fri 7 Aug</td><td>£1,068 split via Shanghai + Singapore</td><td>£1,442 Emirates via Dubai + KL (23h)</td><td>£2,635 (£1,535 after voucher)</td><td class="verdict">Avoiding the ME wins by £374.</td></tr></tbody>
+    </table>
+    <h2>The voucher question</h2>
+    <ul>
+      <li>Qatar Airways is the <span class="tag">most expensive airline in the search</span>: &pound;2,189 for two in late July, &pound;2,613&ndash;&pound;2,635 in the August week &mdash; roughly double the best non-Gulf fares.</li>
+      <li>Even applying the full &pound;1,100 voucher, the net cost is &pound;1,089 (July) or &pound;1,513+ (August). The July net would roughly match the &pound;1,007 best option &mdash; but every Qatar routing connects in Doha, which is ruled out, so the voucher cannot help on this trip. Save it for a route where Doha is acceptable.</li>
+      <li>Bottom line: <span class="tag">skipping the Gulf costs you nothing</span> &mdash; the non-ME options win on price on every date except 29 July, where Emirates is &pound;28 cheaper but takes 40 hours.</li>
+    </ul>
   </div>
 
   <div class="foot">
-    Prices are totals for 2 adults, one-way, economy, sourced from Google Flights on 20 July 2026. All routings avoid Doha, Dubai, Abu Dhabi and other Gulf-hub connections. Fares are not held &mdash; recheck at booking time.
+    Prices are totals for 2 adults, one-way, economy, sourced from Google Flights on 20 July 2026. All times shown are local to each airport. Fares are not held &mdash; recheck at booking time.
   </div>
 </div>
+<script>
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.pane).classList.add('active');
+}));
+</script>
 </body>
 </html>
